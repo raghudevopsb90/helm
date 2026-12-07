@@ -46,34 +46,11 @@ helm get manifest demo -n podinfo --revision 1 | grep "replicas:"
 helm get manifest demo -n podinfo --revision 2 | grep "replicas:"
 ```
 
-## A failed upgrade
+## Why this topic does not cover failed upgrades
 
-Point the upgrade at an image tag that does not exist. The new pods cannot start:
+A failed upgrade needs a failure that Helm can see. Podinfo has no hook, and a pod that cannot pull its image does not make `helm upgrade` fail: Helm reported `Upgrade complete` for one. Topic 11 covers failed upgrades, using a hook that Helm does wait for.
 
-```bash
-helm upgrade demo podinfo/podinfo --version 6.17.0 -n podinfo --set image.tag=9.9.9 --wait --timeout 60s
-helm status demo -n podinfo
-kubectl -n podinfo get pods
-```
-
-The release is marked failed. The old pods may still be running, because Kubernetes keeps them until the new ones are ready.
-
-Go back to the last good revision:
-
-```bash
-helm rollback demo 2 -n podinfo --wait
-```
-
-## Atomic upgrades
-
-`--atomic` rolls back on its own if the upgrade fails. Use it in pipelines, where nobody is watching:
-
-```bash
-helm upgrade demo podinfo/podinfo --version 6.17.0 -n podinfo --set image.tag=9.9.9 --atomic --timeout 60s
-helm history demo -n podinfo
-```
-
-The history shows the failed attempt, then a rollback that Helm ran for you.
+`--atomic` is also not covered. In our tests it did not return the release to a good revision, so the history ended in failed revisions.
 
 ## Clean up
 

@@ -23,7 +23,7 @@ helm show values podinfo/podinfo | sed -n '/^ui:/,/^$/p'
 ```bash
 cat values/ui.yaml
 helm template demo podinfo/podinfo --version 6.17.0 -n podinfo -f values/ui.yaml \
-  | grep -A2 "replicas\|message" | head -20
+  | grep -A1 "PODINFO_UI_MESSAGE"
 ```
 
 The `replicaCount` in the file wins over the chart default. The render above shows the merged result, without installing anything.
@@ -34,7 +34,7 @@ Put a second file after the first. Any key in both takes the value from the seco
 
 ```bash
 helm template demo podinfo/podinfo --version 6.17.0 -n podinfo \
-  -f values/ui.yaml -f values/override.yaml | grep "message"
+  -f values/ui.yaml -f values/override.yaml | grep -A1 "PODINFO_UI_MESSAGE"
 ```
 
 ## `--set` beats files
@@ -43,7 +43,7 @@ helm template demo podinfo/podinfo --version 6.17.0 -n podinfo \
 
 ```bash
 helm template demo podinfo/podinfo --version 6.17.0 -n podinfo \
-  -f values/ui.yaml --set ui.message="from --set" | grep "message"
+  -f values/ui.yaml --set ui.message="from --set" | grep -A1 "PODINFO_UI_MESSAGE"
 ```
 
 The output shows `from --set`, even though the file says something else.
@@ -62,7 +62,7 @@ helm template demo podinfo/podinfo --version 6.17.0 -n podinfo --set-string imag
 
 ```bash
 echo "hello from a file" > message.txt
-helm template demo podinfo/podinfo --version 6.17.0 -n podinfo --set-file ui.message=message.txt | grep "message"
+helm template demo podinfo/podinfo --version 6.17.0 -n podinfo --set-file ui.message=message.txt | grep -A1 "PODINFO_UI_MESSAGE"
 ```
 
 ## See what a release used

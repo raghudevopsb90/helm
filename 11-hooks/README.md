@@ -52,6 +52,31 @@ kubectl -n webapp rollout status deploy/demo-webapp
 kubectl -n webapp logs job/demo-webapp-migrate
 ```
 
+## A failed hook fails the upgrade
+
+Helm waits for the hook Job. If the Job never completes, the upgrade fails. Give the migration an image that does not exist, and set a timeout so the wait ends:
+
+```bash
+helm upgrade demo webapp -n webapp --set migrate.image=busybox:does-not-exist --timeout 60s
+helm status demo -n webapp
+helm history demo -n webapp
+```
+
+The release is `failed`, and the history says `pre-upgrade hooks failed`. The app is still running the previous version, because the Deployment was never changed.
+
+Recover by rolling back to the last good revision:
+
+```bash
+helm rollback demo 1 -n webapp --wait
+helm status demo -n webapp
+```
+
+Rollback runs without the bad hook, so the release is `deployed` again. Remove the broken Job from the failed attempt, because nothing deletes it:
+
+```bash
+kubectl -n webapp delete job demo-webapp-migrate --ignore-not-found
+```
+
 ## Clean up
 
 Helm does **not** remove the migration Job when you uninstall. The delete policy only clears it before the next hook run. Remove it yourself:
