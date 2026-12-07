@@ -36,6 +36,7 @@ helm push dist/webapp-0.2.0.tgz oci://localhost:5050/charts --plain-http
 
 ```bash
 helm show chart oci://localhost:5050/charts/webapp --version 0.2.0 --plain-http
+mkdir -p dist-pulled
 helm pull oci://localhost:5050/charts/webapp --version 0.2.0 --plain-http --destination dist-pulled
 ls dist-pulled
 ```

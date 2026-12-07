@@ -4,7 +4,7 @@ A chart is templates plus values until Helm renders it. Reading the rendered YAM
 
 ## Pull the chart to a folder
 
-`--untar` unpacks the chart so you can read its templates. The folder is ignored by git.
+`--untar` unpacks the chart so you can read its templates. The folder is ignored by git. Helm does not overwrite a folder that already exists, so if you ran this before, remove the old copy first with `rm -rf podinfo`.
 
 ```bash
 helm pull podinfo/podinfo --version 6.17.0 --untar --untardir .
