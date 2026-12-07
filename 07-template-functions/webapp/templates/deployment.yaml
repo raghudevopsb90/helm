@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-webapp
+  labels:
+    app: {{ .Release.Name }}-webapp
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-webapp
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-webapp
+    spec:
+      containers:
+        - name: webapp
+          # required: stop the render with this message if the value is missing
+          # default: when the tag is empty, use the appVersion from Chart.yaml
+          image: "{{ required "image.repository is required" .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          ports:
+            - containerPort: {{ .Values.containerPort }}
+          env:
+            # quote: always emit a string, so YAML cannot turn yes or 1.0 into another type
+            - name: APP_COLOR
+              value: {{ .Values.env.APP_COLOR | quote }}
+            - name: LOG_LEVEL
+              value: {{ .Values.env.LOG_LEVEL | upper | quote }}
+          # toYaml | nindent: write the whole resources map here, indented 12 spaces
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}

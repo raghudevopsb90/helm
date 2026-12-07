@@ -1,0 +1,22 @@
+# A test is a Pod with the helm.sh/hook: test annotation.
+# Helm does not run it on install or upgrade. Only "helm test" runs it.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "webapp.fullname" . }}-test-connection
+  annotations:
+    "helm.sh/hook": test
+    # keep a failed test Pod so you can read its logs. Delete a passing one.
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+  labels:
+    # not the selector labels, so the Service never sends traffic to this Pod
+    app.kubernetes.io/component: test
+spec:
+  restartPolicy: Never
+  containers:
+    - name: connection
+      image: busybox:1.37
+      command: ["wget"]
+      args:
+        - "-qO-"
+        - "http://{{ include "webapp.fullname" . }}:{{ .Values.servicePort }}"

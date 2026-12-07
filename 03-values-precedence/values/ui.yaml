@@ -1,0 +1,7 @@
+# Helm merges this file over the chart's own values.yaml.
+# Write only the keys you want to change. Everything else keeps the chart default.
+replicaCount: 2
+
+ui:
+  message: "hello from a values file"
+  color: "#2e7d32"

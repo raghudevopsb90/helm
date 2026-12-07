@@ -1,0 +1,3 @@
+# Applied after ui.yaml. Only the keys here change. Keys in ui.yaml that are not here still apply.
+ui:
+  message: "from the second file"

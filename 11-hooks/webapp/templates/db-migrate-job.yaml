@@ -1,0 +1,32 @@
+# A hook is a normal object with a helm.sh/hook annotation.
+# Helm runs it at a point in the release lifecycle, not with the rest of the objects.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "webapp.fullname" . }}-migrate
+  labels:
+    {{- include "webapp.labels" . | nindent 4 }}
+  annotations:
+    # run before the Deployment and Service exist, on install and again on upgrade
+    "helm.sh/hook": pre-install,pre-upgrade
+    # when several hooks share a point in the lifecycle, lower weights run first
+    "helm.sh/hook-weight": "0"
+    # delete the old Job before creating a new one, so a rerun does not hit a name clash.
+    # the Job is kept after it finishes, so you can read its logs.
+    "helm.sh/hook-delete-policy": before-hook-creation
+spec:
+  backoffLimit: 2
+  template:
+    metadata:
+      labels:
+        # not the selector labels. The Service would send traffic to a pod that carries them.
+        app.kubernetes.io/component: migrate
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: {{ .Values.migrate.image }}
+          command:
+            - sh
+            - -c
+            - echo "migrating {{ .Release.Name }}" && sleep {{ .Values.migrate.seconds }} && echo "done"

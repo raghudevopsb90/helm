@@ -1,0 +1,10 @@
+# topic 02 pulls podinfo into its folder and writes rendered output next to it
+02-inspect-before-install/podinfo/
+02-inspect-before-install/rendered-*.yaml
+
+# topic 15 writes packaged charts here
+15-package-and-oci/dist/
+15-package-and-oci/dist-pulled/
+
+# packaged dependencies, created by `helm dependency update`
+*.tgz

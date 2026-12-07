@@ -1,0 +1,30 @@
+# Defaults for the webapp chart. Every key here can be overridden with -f or --set.
+replicaCount: 1
+
+image:
+  # leave tag empty to use the appVersion from Chart.yaml
+  repository: nginx
+  tag: "1.29"
+
+# the port nginx listens on inside the container
+containerPort: 80
+# the port the Service exposes inside the cluster
+servicePort: 80
+
+# Environment variables for the container. Each key becomes one variable.
+env:
+  APP_COLOR: blue
+  LOG_LEVEL: info
+
+# CPU and memory for the container. Set it to {} to leave resources out.
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    memory: 128Mi
+
+# the image the migration Job runs
+migrate:
+  image: busybox:1.37
+  seconds: 5

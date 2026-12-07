@@ -1,0 +1,11 @@
+# Defaults for the webapp chart. Every key here can be overridden with -f or --set.
+replicaCount: 1
+
+image:
+  repository: nginx
+  tag: "1.29"
+
+# the port nginx listens on inside the container
+containerPort: 80
+# the port the Service exposes inside the cluster
+servicePort: 80

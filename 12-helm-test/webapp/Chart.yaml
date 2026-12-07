@@ -1,0 +1,8 @@
+apiVersion: v2
+name: webapp
+description: A small nginx web app, written from scratch to learn Helm
+type: application
+# version is the version of this chart. Bump it when the templates change.
+version: 0.1.0
+# appVersion is the version of the app inside the chart. Helm shows it but does not use it to pick the image.
+appVersion: "1.29"

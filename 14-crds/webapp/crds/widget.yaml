@@ -1,0 +1,27 @@
+# Files in crds/ are installed before any template is rendered.
+# Helm installs them on "helm install" only. It does not update them on upgrade.
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: widgets.learn.example.com
+spec:
+  group: learn.example.com
+  scope: Namespaced
+  names:
+    plural: widgets
+    singular: widget
+    kind: Widget
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              properties:
+                size:
+                  type: integer
+                  description: How many units this widget asks for

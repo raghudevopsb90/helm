@@ -1,0 +1,5 @@
+# The planned change: three replicas and a new message.
+replicaCount: 3
+
+ui:
+  message: "planned change"

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: cache
+description: A single redis instance. Used as a subchart of webapp.
+type: application
+version: 0.1.0
+appVersion: "7"

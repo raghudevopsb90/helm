@@ -1,0 +1,7 @@
+# A custom resource. It only works once the Widget CRD exists, which is why crds/ comes first.
+apiVersion: learn.example.com/v1
+kind: Widget
+metadata:
+  name: {{ include "webapp.fullname" . }}
+spec:
+  size: {{ .Values.replicaCount }}
